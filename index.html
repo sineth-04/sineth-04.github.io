@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sineth Ranasinghe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f7f6f2;
+    --bg-card: #ffffff;
+    --text: #1a1a1a;
+    --text-muted: #6b6b6b;
+    --accent: #1a1a1a;
+    --border: rgba(0,0,0,0.08);
+    --tag-bg: #f0efe9;
+    --tag-text: #3a3a3a;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 3rem;
+    background: rgba(247,246,242,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    letter-spacing: -0.01em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  section { padding: 6rem 3rem; max-width: 1100px; margin: 0 auto; }
+
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 8rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .hero-label {
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(3.5rem, 8vw, 6.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 2rem;
+    max-width: 14ch;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--text-muted);
+  }
+
+  .hero-desc {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    max-width: 52ch;
+    line-height: 1.7;
+    margin-bottom: 3rem;
+  }
+
+  .hero-links {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 100px;
+    font-size: 0.9rem;
+    font-weight: 400;
+    text-decoration: none;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-primary {
+    background: var(--text);
+    color: var(--bg);
+  }
+
+  .btn-primary:hover { opacity: 0.85; transform: translateY(-1px); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  .btn-secondary:hover { background: var(--tag-bg); transform: translateY(-1px); }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 3rem;
+    left: 3rem;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .scroll-line {
+    width: 40px;
+    height: 1px;
+    background: var(--text-muted);
+    display: inline-block;
+  }
+
+  .section-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 3rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    max-width: 60px;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: start;
+  }
+
+  .about-text h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.5rem;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+
+  .about-text p {
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+    line-height: 1.8;
+  }
+
+  .skills-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .skill-group h4 {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.75rem;
+    font-weight: 400;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .tag {
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    padding: 0.35rem 0.85rem;
+    border-radius: 100px;
+    font-size: 0.8rem;
+    font-weight: 400;
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .project-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+  }
+
+  .project-card.featured {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .project-number {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+  }
+
+  .project-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  .project-desc {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    flex: 1;
+  }
+
+  .project-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .project-link {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: color 0.2s;
+  }
+
+  .project-link:hover { color: var(--text); }
+
+  .arrow { font-size: 1rem; }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: start;
+  }
+
+  .contact-text h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.5rem;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-text p {
+    color: var(--text-muted);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .contact-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 1.5rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.2s;
+  }
+
+  .contact-item:hover {
+    transform: translateX(4px);
+    border-color: rgba(0,0,0,0.2);
+  }
+
+  .contact-item-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.25rem;
+  }
+
+  .contact-item-value {
+    font-size: 0.95rem;
+    font-weight: 400;
+  }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    max-width: 100%;
+  }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    section { padding: 4rem 1.5rem; }
+    .hero { padding: 7rem 1.5rem 4rem; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .project-card.featured { grid-column: span 1; grid-template-columns: 1fr; }
+    .projects-grid { grid-template-columns: 1fr; }
+    footer { padding: 1.5rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+    .scroll-hint { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-name">Sineth Ranasinghe</span>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div style="position: relative; padding: 0 3rem;">
+  <div class="hero">
+    <p class="hero-label">Mechatronics &amp; Robotics AI — QUT Brisbane</p>
+    <h1>Building robots that <em>see</em> and think.</h1>
+    <p class="hero-desc">I'm an engineer at the intersection of robotics, computer vision, and machine learning. Currently reconstructing coral reefs in 3D using NeRF and Gaussian Splatting.</p>
+    <div class="hero-links">
+      <a href="#projects" class="btn btn-primary">View my work ↓</a>
+      <a href="https://github.com/sineth-04" target="_blank" class="btn btn-secondary">GitHub</a>
+      <a href="https://www.linkedin.com/in/sineth-ranasinghe-4229a32a1/" target="_blank" class="btn btn-secondary">LinkedIn</a>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span class="scroll-line"></span>
+    Scroll to explore
+  </div>
+</div>
+
+<section id="about">
+  <p class="section-label">About me</p>
+  <div class="about-grid">
+    <div class="about-text fade-in">
+      <h2>Engineer, researcher, builder.</h2>
+      <p>I'm studying a Bachelor of Mechatronics Engineering (Honours) combined with a Master of Robotics and AI at QUT — a degree that lives at the crossroads of hardware, software, and intelligence.</p>
+      <p>My work spans from writing FreeRTOS firmware on microcontrollers to training deep learning models for 3D scene reconstruction. I care about building things that work in the real world, not just in theory.</p>
+      <p>Outside of uni, I'm teaching myself ROS2, building computer vision tools, and finding ways to make machines understand their environment a little better each day.</p>
+    </div>
+    <div class="skills-grid fade-in">
+      <div class="skill-group">
+        <h4>Languages</h4>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">C / C++</span>
+          <span class="tag">MATLAB</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>ML / Vision</h4>
+        <div class="tags">
+          <span class="tag">TensorFlow / Keras</span>
+          <span class="tag">OpenCV</span>
+          <span class="tag">MediaPipe</span>
+          <span class="tag">NeRF</span>
+          <span class="tag">Gaussian Splatting</span>
+          <span class="tag">COLMAP</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Robotics</h4>
+        <div class="tags">
+          <span class="tag">ROS2</span>
+          <span class="tag">FreeRTOS</span>
+          <span class="tag">Arduino</span>
+          <span class="tag">TM4C Launchpad</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Tools</h4>
+        <div class="tags">
+          <span class="tag">SolidWorks</span>
+          <span class="tag">Fusion 360</span>
+          <span class="tag">Git</span>
+          <span class="tag">Linux / WSL2</span>
+          <span class="tag">PlatformIO</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <p class="section-label">Selected projects</p>
+  <div class="projects-grid">
+
+    <a href="https://github.com/sineth-04" class="project-card featured fade-in">
+      <div>
+        <p class="project-number">01 — Capstone</p>
+        <h3 class="project-title">3D Coral Reef Reconstruction</h3>
+        <p class="project-desc">Evaluating NeRF (Instant-NGP) and 3D Gaussian Splatting for photorealistic 3D reconstruction of coral reefs under challenging underwater conditions — turbidity, low contrast, and colour distortion. Achieved SSIM 0.971 and PSNR 29.70dB.</p>
+        <div class="tags" style="margin-top: 1rem;">
+          <span class="tag">NeRF</span>
+          <span class="tag">Gaussian Splatting</span>
+          <span class="tag">COLMAP</span>
+          <span class="tag">Python</span>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; justify-content: space-between;">
+        <div style="background: #f0efe9; border-radius: 12px; height: 180px; display: flex; align-items: center; justify-content: center;">
+          <span style="font-family: 'DM Serif Display', serif; font-size: 4rem; opacity: 0.15;">🪸</span>
+        </div>
+        <div class="project-footer">
+          <span class="project-link">Final year capstone · QUT · 2025–present</span>
+          <span class="arrow">→</span>
+        </div>
+      </div>
+    </a>
+
+    <a href="https://github.com/sineth-04/ros2-projects" target="_blank" class="project-card fade-in">
+      <p class="project-number">02 — Robotics</p>
+      <h3 class="project-title">ROS2 Autonomous Turtle Controller</h3>
+      <p class="project-desc">Built a ROS2 publisher node that drives a simulated robot autonomously in geometric shapes using tick-based motion control. First step toward closed-loop navigation.</p>
+      <div class="tags">
+        <span class="tag">ROS2</span>
+        <span class="tag">Python</span>
+        <span class="tag">Turtlesim</span>
+      </div>
+      <div class="project-footer">
+        <span class="project-link">github.com/sineth-04/ros2-projects</span>
+        <span class="arrow">→</span>
+      </div>
+    </a>
+
+    <a href="https://github.com/sineth-04/cv-projects" target="_blank" class="project-card fade-in">
+      <p class="project-number">03 — Computer Vision</p>
+      <h3 class="project-title">Hand Gesture Volume Controller</h3>
+      <p class="project-desc">Real-time hand tracking using MediaPipe to detect 21 hand landmarks. Maps the distance between thumb and index finger to system volume — no keyboard required.</p>
+      <div class="tags">
+        <span class="tag">MediaPipe</span>
+        <span class="tag">OpenCV</span>
+        <span class="tag">Python</span>
+        <span class="tag">pycaw</span>
+      </div>
+      <div class="project-footer">
+        <span class="project-link">github.com/sineth-04/cv-projects</span>
+        <span class="arrow">→</span>
+      </div>
+    </a>
+
+    <a href="https://github.com/sineth-04" target="_blank" class="project-card fade-in">
+      <p class="project-number">04 — Embedded Systems</p>
+      <h3 class="project-title">FreeRTOS Frogger Game</h3>
+      <p class="project-desc">Implemented a Frogger game on a TM4C123 microcontroller using FreeRTOS. Features multitasking with binary semaphores, lane-specific hazard colours, and a hit-flash effect via UART.</p>
+      <div class="tags">
+        <span class="tag">FreeRTOS</span>
+        <span class="tag">C</span>
+        <span class="tag">TM4C123</span>
+        <span class="tag">PlatformIO</span>
+      </div>
+      <div class="project-footer">
+        <span class="project-link">EGH456 — Embedded Systems · QUT</span>
+        <span class="arrow">→</span>
+      </div>
+    </a>
+
+    <a href="https://github.com/sineth-04" target="_blank" class="project-card fade-in">
+      <p class="project-number">05 — Machine Learning</p>
+      <h3 class="project-title">CAB420 ML Assignment</h3>
+      <p class="project-desc">Comparative analysis of regression (Linear, Ridge, LASSO) and classification models (KNN, SVM, Random Forest) alongside deep CNN architectures with and without data augmentation.</p>
+      <div class="tags">
+        <span class="tag">TensorFlow</span>
+        <span class="tag">scikit-learn</span>
+        <span class="tag">Python</span>
+        <span class="tag">CNN</span>
+      </div>
+      <div class="project-footer">
+        <span class="project-link">CAB420 — Machine Learning · QUT</span>
+        <span class="arrow">→</span>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<section id="contact">
+  <p class="section-label">Get in touch</p>
+  <div class="contact-grid">
+    <div class="contact-text fade-in">
+      <h2>Let's build something together.</h2>
+      <p>I'm always open to interesting conversations about robotics, AI, and computer vision — whether that's internships, research collaborations, or just a good chat about the field.</p>
+      <a href="mailto:sinethranasinghe15@gmail.com" class="btn btn-primary">Send me an email →</a>
+    </div>
+    <div class="contact-links fade-in">
+      <a href="https://www.linkedin.com/in/sineth-ranasinghe-4229a32a1/" target="_blank" class="contact-item">
+        <div>
+          <p class="contact-item-label">LinkedIn</p>
+          <p class="contact-item-value">sineth-ranasinghe</p>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+      <a href="https://github.com/sineth-04" target="_blank" class="contact-item">
+        <div>
+          <p class="contact-item-label">GitHub</p>
+          <p class="contact-item-value">sineth-04</p>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+      <a href="mailto:sinethranasinghe15@gmail.com" class="contact-item">
+        <div>
+          <p class="contact-item-label">Email</p>
+          <p class="contact-item-value">sinethranasinghe15@gmail.com</p>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Sineth Ranasinghe</span>
+  <span>Mechatronics &amp; Robotics AI · QUT Brisbane</span>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 100);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
